@@ -38,7 +38,7 @@ pipeline {
 
         stage('Docker Push') {
             steps {
-                sh 'docker push piyush.ghonge@gmail.com/eureak-server:latest'
+                sh 'docker push dockers2024/eureak-server:latest'
             }
         }
 
