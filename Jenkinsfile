@@ -33,7 +33,7 @@ pipeline {
         stage('Docker Login') {
             steps {
                 withCredentials([string(credentialsId: 'DOCKER_HUB_PASSWORD', variable: 'PASSWORD')]) {
-                    sh 'docker login -u javaexpress -p $PASSWORD'
+                    sh 'docker login -u PiyushWS2024 -p $PASSWORD'
                 }
             }
         }
