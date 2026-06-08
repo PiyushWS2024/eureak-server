@@ -1,4 +1,4 @@
-FROM openjdk:17-oracle
+FROM FROM amazoncorretto:17
 
 ENV SPRING_PROFILES_ACTIVE cloud
 
