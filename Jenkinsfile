@@ -26,7 +26,7 @@ pipeline {
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t PiyushWS2024/eureak-server:latest .'
+                sh 'docker build -t dockers2024/eureak-server:latest .'
             }
         }
 
