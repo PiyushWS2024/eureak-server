@@ -5,13 +5,13 @@ pipeline {
         maven "MAVEN"
     }
 
-    stages {
-
-        stage('Checkout') {
-            steps {
-                git branch: 'main', url: 'https://github.com/PiyushWS2024/eureka-server.git'
-            }
-        }
+  stage('Checkout') {
+    steps {
+        git branch: 'main',
+            credentialsId: 'github-token',
+            url: 'https://github.com/PiyushWS2024/eureka-server.git'
+    }
+}
 
         stage('Compile') {
             steps {
