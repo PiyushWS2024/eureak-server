@@ -30,13 +30,15 @@ pipeline {
             }
         }
 
-        stage('Docker Login') {
-            steps {
-                withCredentials([string(credentialsId: 'DOCKER_HUB_PASSWORD', variable: 'PASSWORD')]) {
-                    sh 'docker login -u PiyushWS2024 -p $PASSWORD'
-                }
-            }
+       stage('Docker Login') {
+    steps {
+        withCredentials([usernamePassword(credentialsId: 'dockerhub-creds', usernameVariable: 'USER', passwordVariable: 'PASS')]) {
+            sh '''
+                echo $PASS | docker login -u $USER --password-stdin
+            '''
         }
+    }
+}
 
         stage('Docker Push') {
             steps {
