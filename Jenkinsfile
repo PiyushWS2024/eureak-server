@@ -6,9 +6,10 @@ pipeline {
     }
 
     stages {
+
         stage('Checkout') {
             steps {
-               git branch: 'main',  url: 'https://github.com/PiyushWS2024/eureak-server.git'
+                git branch: 'main', url: 'https://github.com/PiyushWS2024/eureka-server.git'
             }
         }
 
@@ -20,13 +21,13 @@ pipeline {
 
         stage('Build') {
             steps {
-                sh "mvn package"
+                sh "mvn clean package -DskipTests"
             }
         }
 
         stage('Docker Build') {
             steps {
-                sh 'docker build -t PiyushWS2024/eureak-server:latest .'
+                sh 'docker build -t javaexpress/eureka-server:latest .'
             }
         }
 
@@ -47,19 +48,9 @@ pipeline {
         stage("Kubernetes Deployment") {
             steps {
                 sh '''
-                    echo "Deleting old deployment (if exists)..."
                     kubectl delete deployment eureka-server-deployment --ignore-not-found
-
-                    echo "Waiting for cleanup..."
                     sleep 5
-
-                    echo "Applying fresh deployment..."
                     kubectl apply -f eureka-server.yml
-
-                    echo "Waiting for deployment to stabilize..."
-                    sleep 10
-
-                    echo "Checking rollout status..."
                     kubectl rollout status deployment eureka-server-deployment
                 '''
             }
