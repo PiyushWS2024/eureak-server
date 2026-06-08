@@ -1,4 +1,4 @@
-FROM FROM amazoncorretto:17
+FROM  amazoncorretto:17
 
 ENV SPRING_PROFILES_ACTIVE cloud
 
